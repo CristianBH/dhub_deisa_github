@@ -1,0 +1,63 @@
+RewriteEngine on
+
+#RewriteBase index.html
+
+ErrorDocument 404 http://localhost/deisa_dhub_sistema_v2/404.html
+Rewriterule ^404$ 400.html[L,R=404]
+
+DirectoryIndex index.html
+
+#Rewriterule ^404$ 404.html
+
+Rewriterule ^APIV1$ wbs/wbs.php
+
+Rewriterule ^login$ index.html
+Rewriterule ^logout$ logout.html
+Rewriterule ^pass_reset$ pass_reset.html
+#Rewriterule ^pass_change$ pass_change.php
+RewriteRule ^pass_change/(.*[^/])?$ pass_change.php?token=$1
+
+Rewriterule ^iv_proyecto$ vista_informe_ventas_proyecto.php
+Rewriterule ^iv_consolidado$ vista_informe_ventas_consolidado.php
+
+Rewriterule ^edificio$ vista_edificio.php
+Rewriterule ^edificio_agrupado$ vista_edificio_agrupado.php
+Rewriterule ^comparador$ vista_comparador.php
+
+Rewriterule ^dashboardDH$ vista_dashboardDH.php
+
+Rewriterule ^brokers$ vista_brokers.php
+Rewriterule ^nuevo_broker$ vista_nuevo_broker.php
+Rewriterule ^editar_broker$ vista_editar_broker.php
+
+
+Rewriterule ^reservas$ vista_reservas.php
+Rewriterule ^reservas_broker$ vista_reservas_broker.php
+Rewriterule ^importar_precios$ vista_importar_precios.php
+
+Rewriterule ^condicion_comercial$ vista_condicion_comercial.php
+Rewriterule ^condicion_comercial_broker$ vista_condicion_comercial_broker.php
+
+Rewriterule ^reservar$ vista_nueva_reserva.php
+Rewriterule ^reservar_admin$ vista_nueva_reserva_admin.php
+
+Rewriterule ^unidades$ vista_unidades.php
+Rewriterule ^nueva_unidad$ vista_nueva_unidad.php
+Rewriterule ^editar_unidad$ vista_editar_unidad.php
+
+Rewriterule ^metas$ vista_metas.php
+Rewriterule ^sincronizacion$ vista_sincronizacion.php
+
+Rewriterule ^promociones$ vista_promociones.php
+
+Rewriterule ^usuarios$ vista_usuarios.php
+Rewriterule ^nuevo_usuario$ vista_nuevo_usuario.php
+Rewriterule ^editar_usuario$ vista_editar_usuario.php
+
+Rewriterule ^proyectos$ vista_proyectos.php
+Rewriterule ^nuevo_proyecto$ vista_nuevo_proyecto.php
+Rewriterule ^editar_proyecto$ vista_editar_proyecto.php
+
+
+Rewriterule ^ficha_cliente/(.*)?$ lib/reserva_ficha_cliente.php?id=$1
+Rewriterule ^documento_reserva/(.*)?$ lib/documento_reserva.php?id=$1
